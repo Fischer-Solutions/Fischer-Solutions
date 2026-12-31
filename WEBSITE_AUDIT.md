@@ -1,6 +1,6 @@
 # Website audit: fischersolutions.nx.kg
 
-Audit date: December 31, 2026. The changes described here are in the working files and had not been deployed when this was written.
+Audit date: December 31, 2026. The changes were deployed the same day.
 
 Statuses: **PASS** verified · **FAIL** confirmed issue · **PARTIAL** some verification missing · **NOT APPLICABLE** · **NEEDS REVIEW** needs the owner or a lawyer.
 
@@ -60,6 +60,7 @@ Behaviour that had to be preserved: navigation, mobile menu, package links that 
 | WCAG text spacing and 200% text size, 8 pages | PASS. No clipping |
 | Scripted keyboard walk, menu focus trap, Escape, form errors | PASS in Chromium and Firefox. Visible focus was not asserted in WebKit |
 | Form: email mode, HTML-injection attempt, and a simulated service (success, rejection, HTML reply, error 500) | PASS in Chromium, Firefox, WebKit |
+| Opening the email app from Safari | PARTIAL. The Windows WebKit test build cannot open email links: it loads the home page instead, and does the same with ordinary email links. Check on a real iPhone or Mac |
 | Real email sent from the form | Not tested |
 | Cookies, browser storage, third-party requests | PASS. None, 9 pages |
 | Internal links and anchors | PASS |
@@ -67,7 +68,7 @@ Behaviour that had to be preserved: navigation, mobile menu, package links that 
 | INP | PARTIAL. Needs real visitor data. Total blocking time was 170–210 ms |
 | JSON-LD | PARTIAL. Valid JSON, reviewed by hand. Not run through Google's Rich Results Test |
 | Live site: HTTP to HTTPS redirect, HSTS, custom 404, certificate to February 21, 2027 | PASS |
-| Deploy file selection | PASS locally. The changed workflow has not run on GitHub |
+| Deploy file selection | PASS. Live site returns 404 for the README, audit files, and `brand-assets/` |
 | Secrets in git history | No matches in a pattern search |
 | Dependency vulnerabilities, unit and integration tests | NOT APPLICABLE. The project has none |
 

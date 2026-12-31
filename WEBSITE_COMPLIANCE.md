@@ -1,6 +1,6 @@
 # Compliance status
 
-As of December 31, 2026, for the working files. This is a technical review. It does not certify legal compliance. Details and evidence are in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
+As of December 31, 2026, for the deployed site. This is a technical review. It does not certify legal compliance. Details and evidence are in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
 
 | Area | Status | Summary |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ As of December 31, 2026, for the working files. This is a technical review. It d
 | Responsive design | PASS | No overflow at seven sizes from 320 to 1920 px, or at 200% text size. Tested by emulation |
 | Browser compatibility | PARTIAL | Chromium, Firefox, and WebKit engines pass. Not tested on physical iPhones or Android phones |
 | Functionality | PARTIAL | The form works through the visitor's email app. No real message was sent |
-| Infrastructure | PARTIAL | Deployment excludes internal files, not yet run on GitHub. No uptime monitoring was found |
+| Infrastructure | PARTIAL | Deployment excludes internal files, verified live. No uptime monitoring was found |
 
 ## Requirements and recommendations
 
