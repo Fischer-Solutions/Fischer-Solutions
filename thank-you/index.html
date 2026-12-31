@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uW8F22sPXOpBDfyCxhrkJoaRbqulL0GCVKw1/hSkeTE='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Thank You — Message Received | Fischer Solutions</title>
   <meta name="description" content="Thanks for reaching out to Fischer Solutions. Your message is in Michael's inbox and he'll reply as soon as he can.">
   <meta name="robots" content="noindex, follow">
@@ -51,11 +53,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav aria-label="Mobile">
       <div class="mobile-nav">
-        <a href="../">Home <span>01</span></a>
-        <a href="../services/">Services <span>02</span></a>
-        <a href="../work/">Work <span>03</span></a>
-        <a href="../about/">About <span>04</span></a>
-        <a href="../contact/">Contact <span>05</span></a>
+        <a href="../">Home <span aria-hidden="true">01</span></a>
+        <a href="../services/">Services <span aria-hidden="true">02</span></a>
+        <a href="../work/">Work <span aria-hidden="true">03</span></a>
+        <a href="../about/">About <span aria-hidden="true">04</span></a>
+        <a href="../contact/">Contact <span aria-hidden="true">05</span></a>
       </div>
     </nav>
     <div class="mobile-menu__foot">
@@ -87,7 +89,7 @@
           </a>
           <a class="btn btn--ghost" href="../work/">See recent work</a>
         </div>
-        <p class="local-note" style="margin-top:2.2rem;margin-inline:auto;text-align:center;">No reply after a day? Check your spam folder, then email <a href="mailto:contact@fischersolutions.nx.kg">contact@fischersolutions.nx.kg</a> — sometimes inboxes are overly cautious with form messages.</p>
+        <p class="local-note message-page__note">No reply after a day? Check your spam folder, then email <a href="mailto:contact@fischersolutions.nx.kg">contact@fischersolutions.nx.kg</a> — sometimes inboxes are overly cautious with form messages.</p>
       </div>
     </section>
   </main>
@@ -107,6 +109,8 @@
             <li><a href="../work/">Work</a></li>
             <li><a href="../about/">About</a></li>
             <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+            <li><a href="../accessibility/">Accessibility</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -133,9 +137,9 @@
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Fischer Solutions. Hand-written in Indiana.</p>
         <p>
-          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers ↗</a>
+          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           &nbsp;·&nbsp;
-          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care ↗</a>
+          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </p>
       </div>
     </div>

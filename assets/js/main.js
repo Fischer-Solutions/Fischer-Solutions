@@ -189,12 +189,22 @@
   var form = doc.getElementById("contactForm");
 
   if (form) {
-    var ENDPOINT = "https://formsubmit.co/ajax/contact@fischersolutions.nx.kg";
+    // Two ways to deliver a message:
+    // - no data-endpoint: open the visitor's own email app with the message filled in;
+    // - data-endpoint set: POST the message as JSON to that form service.
+    // A new service also has to be added to connect-src in the page's Content-Security-Policy.
+    var ENDPOINT = form.getAttribute("data-endpoint") || "";
+    var ACCESS_KEY = form.getAttribute("data-access-key") || "";
+    var EMAIL = "contact@fischersolutions.nx.kg";
     var THANKS_URL = form.getAttribute("data-thanks") || "thank-you/";
     var submitBtn = form.querySelector('button[type="submit"]');
     var submitLabel = submitBtn ? submitBtn.querySelector("[data-submit-label]") : null;
     var statusBox = doc.getElementById("formStatus");
+    var submitText = submitLabel ? submitLabel.textContent : "";
     var submitting = false;
+
+    // The browser's own validation stays on for visitors without JavaScript.
+    form.noValidate = true;
 
     var fields = {
       name: form.querySelector("#cf-name"),
@@ -283,7 +293,7 @@
     try {
       var params = new URLSearchParams(window.location.search);
       var wanted = (params.get("package") || "").toLowerCase();
-      if (packageMap[wanted] && fields.projectType) {
+      if (Object.prototype.hasOwnProperty.call(packageMap, wanted) && fields.projectType) {
         fields.projectType.value = packageMap[wanted];
         fields.projectType.removeAttribute("aria-invalid");
         var projectError = form.querySelector('[data-error-for="projectType"]');
@@ -295,8 +305,8 @@
 
     var hideStatus = function () {
       if (!statusBox) return;
-      statusBox.classList.remove("is-visible");
-      statusBox.innerHTML = "";
+      statusBox.classList.remove("is-visible", "form-status--info");
+      statusBox.textContent = "";
     };
 
     var setSubmitting = function (state) {
@@ -304,40 +314,101 @@
       if (!submitBtn) return;
       submitBtn.disabled = state;
       if (submitLabel) {
-        submitLabel.textContent = state ? "Sending…" : "Send message";
+        submitLabel.textContent = state ? "Sending…" : submitText;
       }
     };
 
-    var buildMailto = function () {
+    var buildMessage = function () {
       var lines = [];
       lines.push("Name: " + (fields.name ? fields.name.value.trim() : ""));
       if (fields.email) lines.push("Email: " + fields.email.value.trim());
       if (fields.business && fields.business.value.trim()) lines.push("Business: " + fields.business.value.trim());
       if (fields.projectType) lines.push("Project: " + fields.projectType.value);
-      if (fields.budget) lines.push("Budget: " + fields.budget.value);
+      if (fields.budget && fields.budget.value) lines.push("Budget: " + fields.budget.value);
       if (fields.preferredContact) lines.push("Preferred contact: " + fields.preferredContact.value);
       lines.push("");
       lines.push(fields.message ? fields.message.value.trim() : "");
+      return lines.join("\r\n");
+    };
 
-      var subject = "Project inquiry" + (fields.business && fields.business.value.trim() ? " — " + fields.business.value.trim() : "");
+    var buildMailto = function () {
+      var business = fields.business ? fields.business.value.trim() : "";
       return (
-        "mailto:contact@fischersolutions.nx.kg?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(lines.join("\n"))
+        "mailto:" + EMAIL +
+        "?subject=" + encodeURIComponent("Project inquiry" + (business ? " — " + business : "")) +
+        "&body=" + encodeURIComponent(buildMessage())
       );
     };
 
-    var showFailure = function () {
+    var makeLink = function (href, text) {
+      var link = doc.createElement("a");
+      link.href = href;
+      link.textContent = text;
+      return link;
+    };
+
+    var makeCopyButton = function () {
+      var button = doc.createElement("button");
+      button.type = "button";
+      button.className = "btn btn--ghost btn--sm";
+      button.textContent = "Copy the message";
+      button.addEventListener("click", function () {
+        navigator.clipboard.writeText(buildMessage()).then(
+          function () {
+            button.textContent = "Copied";
+          },
+          function () {
+            button.textContent = "Couldn’t copy — please select the text above";
+          }
+        );
+      });
+      return button;
+    };
+
+    // parts: strings and elements, in reading order.
+    var showStatus = function (title, parts, isInfo) {
       if (!statusBox) return;
-      statusBox.innerHTML =
-        '<strong>That didn’t go through.</strong> Something blocked the form — it may just be a connection hiccup. ' +
-        'Please try again, or <a href="' +
-        buildMailto() +
-        '">open your email app with this message already filled in</a>, ' +
-        'or call <a href="tel:+13177588631">317-758-8631</a>.';
+      hideStatus();
+      var text = doc.createElement("p");
+      var strong = doc.createElement("strong");
+      strong.textContent = title;
+      text.appendChild(strong);
+      parts.forEach(function (part) {
+        text.appendChild(typeof part === "string" ? doc.createTextNode(part) : part);
+      });
+      statusBox.appendChild(text);
+      if (navigator.clipboard) statusBox.appendChild(makeCopyButton());
+      statusBox.classList.toggle("form-status--info", Boolean(isInfo));
       statusBox.classList.add("is-visible");
-      if (statusBox.focus) statusBox.focus({ preventScroll: false });
+      statusBox.focus();
+    };
+
+    var openInEmail = function () {
+      var href = buildMailto();
+      showStatus(
+        "Almost there — press send in your email app.",
+        [
+          " Your message should now be open there, already filled in. Nothing opened? ",
+          makeLink(href, "Try again"),
+          ", or copy the message and email it to ",
+          makeLink("mailto:" + EMAIL, EMAIL),
+          ". You can also call ",
+          makeLink("tel:+13177588631", "317-758-8631"),
+          "."
+        ],
+        true
+      );
+      window.location.href = href;
+    };
+
+    var showFailure = function () {
+      showStatus("That didn’t go through.", [
+        " Something blocked the form — it may just be a connection hiccup. Please try again, or ",
+        makeLink(buildMailto(), "open your email app with this message already filled in"),
+        ", or call ",
+        makeLink("tel:+13177588631", "317-758-8631"),
+        "."
+      ]);
     };
 
     var validateAll = function () {
@@ -369,6 +440,11 @@
         return;
       }
 
+      if (!ENDPOINT) {
+        openInEmail();
+        return;
+      }
+
       var labelOf = function (field) {
         if (!field || !field.value) return "";
         if (field.tagName === "SELECT") {
@@ -394,6 +470,7 @@
         _captcha: "false",
         _honey: ""
       };
+      if (ACCESS_KEY) payload.access_key = ACCESS_KEY;
 
       setSubmitting(true);
 
@@ -415,7 +492,9 @@
               data = null;
             }
             if (!response.ok) throw new Error("Request failed with status " + response.status);
-            if (data && (data.success === false || data.success === "false")) {
+            // A page of HTML with a 200 status is not a delivery confirmation.
+            if (!data) throw new Error("Unexpected reply from the form service.");
+            if ((data.success === false || data.success === "false")) {
               throw new Error(data.message || "The form service rejected the message.");
             }
             return data;

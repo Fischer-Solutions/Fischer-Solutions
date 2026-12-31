@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uW8F22sPXOpBDfyCxhrkJoaRbqulL0GCVKw1/hSkeTE='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>About Michael Fischer, Web Developer | Fischer Solutions</title>
   <meta name="description" content="Meet Michael Fischer, the teen developer behind Fischer Solutions in Whitestown, Indiana. Hand-coded websites for local businesses — and how he works.">
   <link rel="canonical" href="https://fischersolutions.nx.kg/about/">
@@ -45,7 +47,7 @@
         "url": "https://fischersolutions.nx.kg/about/",
         "name": "About Michael Fischer — Fischer Solutions",
         "description": "The story, principles, and toolkit behind Fischer Solutions, a hand-coded web studio in Whitestown, Indiana.",
-        "isPartOf": { "@id": "https://fischersolutions.nx.kg/#business" },
+        "isPartOf": { "@type": "WebSite", "@id": "https://fischersolutions.nx.kg/#website", "url": "https://fischersolutions.nx.kg/", "name": "Fischer Solutions" },
         "about": { "@id": "https://fischersolutions.nx.kg/#person" },
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -106,11 +108,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav aria-label="Mobile">
       <div class="mobile-nav">
-        <a href="../">Home <span>01</span></a>
-        <a href="../services/">Services <span>02</span></a>
-        <a href="../work/">Work <span>03</span></a>
-        <a href="../about/" aria-current="page">About <span>04</span></a>
-        <a href="../contact/">Contact <span>05</span></a>
+        <a href="../">Home <span aria-hidden="true">01</span></a>
+        <a href="../services/">Services <span aria-hidden="true">02</span></a>
+        <a href="../work/">Work <span aria-hidden="true">03</span></a>
+        <a href="../about/" aria-current="page">About <span aria-hidden="true">04</span></a>
+        <a href="../contact/">Contact <span aria-hidden="true">05</span></a>
       </div>
     </nav>
     <div class="mobile-menu__foot">
@@ -152,7 +154,7 @@
       <div class="wrap story-grid">
         <div class="story-copy" data-reveal>
           <p class="eyebrow">The short version</p>
-          <h2 class="section-title section-title--md" id="story-title" style="margin-bottom:1.7rem;">The person behind <span class="serif">the screen.</span></h2>
+          <h2 class="section-title section-title--md u-mb-title" id="story-title">The person behind <span class="serif">the screen.</span></h2>
 
           <p>I'm Michael Fischer, a teen developer based in Whitestown, Indiana, and the person behind Fischer Solutions. I build websites for local businesses — the barber down the road, the lawn crew with a growing list of clients, the shop that's been on Main Street for decades — and I write every line of them by hand.</p>
 
@@ -165,13 +167,13 @@
             <cite>Michael Fischer — Founder</cite>
           </blockquote>
 
-          <p style="margin-top:2.2rem;">Being young is part of the story, not the pitch. I don't have a decade of agency politics behind me, and I don't want any. What I have is time to do the work properly, a reason to earn every referral, and the habit of reading, testing, and asking until I understand something completely. When you work with me, you talk to the person doing the work — no account managers, no handoffs, no “I'll have to check with the team.”</p>
+          <p class="u-mt-after-quote">Being young is part of the story, not the pitch. I don't have a decade of agency politics behind me, and I don't want any. What I have is time to do the work properly, a reason to earn every referral, and the habit of reading, testing, and asking until I understand something completely. When you work with me, you talk to the person doing the work — no account managers, no handoffs, no “I'll have to check with the team.”</p>
 
           <p>I live in Whitestown, and most of the businesses I work with are a short drive away — Zionsville, Lebanon, Carmel, Indianapolis, and all across Boone and Hamilton County. Even when a project happens entirely over email, knowing the area matters. I know a customer in Zionsville is comparing three local shops on their phone, and that a lawn crew working out of Lebanon needs a booking form that still makes sense at the end of a long day.</p>
 
           <p>If that sounds like the kind of person you'd like building your website, <a href="../contact/">tell me about your business</a>. I'd love to hear what you're working on.</p>
 
-          <p style="margin-top:2rem;"><span class="signature" aria-hidden="true">— Michael Fischer</span></p>
+          <p class="u-mt-signature"><span class="signature" aria-hidden="true">— Michael Fischer</span></p>
         </div>
 
         <aside class="about-aside" data-reveal aria-label="Michael Fischer at a glance">
@@ -253,7 +255,7 @@
             <p class="lead">Hand-written doesn't mean improvised. This is the technology behind every site I build — chosen for longevity, not novelty.</p>
           </div>
           <div class="section-head__aside">
-            <p class="mono-label" style="margin:0;">No frameworks · No page builders · No build step</p>
+            <p class="mono-label u-m0">No frameworks · No page builders · No build step</p>
           </div>
         </div>
 
@@ -288,7 +290,7 @@
         <div data-reveal>
           <p class="eyebrow">Where I work</p>
           <h2 class="section-title" id="area-title">Based in Whitestown. <span class="serif">At home across the north side.</span></h2>
-          <p class="lead" style="margin-top:1.35rem;">I work with businesses in Whitestown and all around Boone and Hamilton County — plus Indianapolis and the towns in between. Most projects happen over email, phone, and video, and local meetups are always welcome.</p>
+          <p class="lead u-mt-lead">I work with businesses in Whitestown and all around Boone and Hamilton County — plus Indianapolis and the towns in between. Most projects happen over email, phone, and video, and local meetups are always welcome.</p>
           <ul class="area-tags" aria-label="Service area">
             <li>Whitestown</li>
             <li>Zionsville</li>
@@ -353,6 +355,8 @@
             <li><a href="../work/">Work</a></li>
             <li><a href="../about/">About</a></li>
             <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+            <li><a href="../accessibility/">Accessibility</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -379,9 +383,9 @@
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Fischer Solutions. Hand-written in Indiana.</p>
         <p>
-          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers ↗</a>
+          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           &nbsp;·&nbsp;
-          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care ↗</a>
+          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </p>
       </div>
     </div>

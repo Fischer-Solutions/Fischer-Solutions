@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uW8F22sPXOpBDfyCxhrkJoaRbqulL0GCVKw1/hSkeTE='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Work — Real Local Websites, Live Right Now | Fischer Solutions</title>
   <meta name="description" content="Case studies of hand-coded websites by Fischer Solutions: True Barbers in Carmel, Indiana, and Fischer &amp; Lewis Lawn Care — real sites, live now.">
   <link rel="canonical" href="https://fischersolutions.nx.kg/work/">
@@ -43,7 +45,7 @@
     "url": "https://fischersolutions.nx.kg/work/",
     "name": "Work — Fischer Solutions",
     "description": "Case studies of websites hand-coded by Fischer Solutions for True Barbers in Carmel, Indiana, and Fischer & Lewis Lawn Care.",
-    "isPartOf": { "@id": "https://fischersolutions.nx.kg/#business" },
+    "isPartOf": { "@type": "WebSite", "@id": "https://fischersolutions.nx.kg/#website", "url": "https://fischersolutions.nx.kg/", "name": "Fischer Solutions" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -113,11 +115,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav aria-label="Mobile">
       <div class="mobile-nav">
-        <a href="../">Home <span>01</span></a>
-        <a href="../services/">Services <span>02</span></a>
-        <a href="../work/" aria-current="page">Work <span>03</span></a>
-        <a href="../about/">About <span>04</span></a>
-        <a href="../contact/">Contact <span>05</span></a>
+        <a href="../">Home <span aria-hidden="true">01</span></a>
+        <a href="../services/">Services <span aria-hidden="true">02</span></a>
+        <a href="../work/" aria-current="page">Work <span aria-hidden="true">03</span></a>
+        <a href="../about/">About <span aria-hidden="true">04</span></a>
+        <a href="../contact/">Contact <span aria-hidden="true">05</span></a>
       </div>
     </nav>
     <div class="mobile-menu__foot">
@@ -175,7 +177,7 @@
                   <i></i><i></i><i></i>
                   <span>truebarbers.fischersolutions.nx.kg</span>
                 </div>
-                <img src="../assets/img/work/true-barbers-800.webp" srcset="../assets/img/work/true-barbers-800.webp 800w, ../assets/img/work/true-barbers.webp 1200w" sizes="(max-width: 740px) 92vw, (max-width: 1080px) 48vw, 780px" alt="True Barbers homepage: a dark navy hero over a barbershop photo, with the headline “Experience Real Barbers,” a Book Appointment button, and cards for hours, address, and 20+ years serving the community." width="1200" height="750" decoding="async">
+                <img src="../assets/img/work/true-barbers-800.webp" srcset="../assets/img/work/true-barbers-800.webp 800w, ../assets/img/work/true-barbers.webp 1200w" sizes="(max-width: 1300px) 92vw, 1220px" alt="True Barbers homepage: a dark navy hero over a barbershop photo, with the headline “Experience Real Barbers,” a Book Appointment button, and cards for hours, address, and 20+ years serving the community." width="1200" height="750" decoding="async">
               </div>
             </figure>
 
@@ -191,7 +193,7 @@
                 <h3>The result</h3>
                 <p>A website that feels like walking through the door: warm, confident, and clear about what to do next. It answers the questions customers usually call about, then points them straight to booking.</p>
 
-                <ul class="tag-list" style="margin-top:1.6rem;" aria-label="Project scope">
+                <ul class="tag-list u-mt-tags" aria-label="Project scope">
                   <li>Custom design</li>
                   <li>Hand-written HTML &amp; CSS</li>
                   <li>Responsive layout</li>
@@ -220,7 +222,7 @@
 
             <figure class="case-study__detail" data-reveal>
               <div class="case-study__detail-frame">
-                <img src="../assets/img/work/true-barbers-detail-800.webp" srcset="../assets/img/work/true-barbers-detail-800.webp 800w, ../assets/img/work/true-barbers-detail.webp 1000w" sizes="(max-width: 740px) 92vw, (max-width: 1080px) 46vw, 560px" alt="True Barbers welcome section on a light background, with a bullet list of services and a dark shop-hours card showing Mon–Fri, Saturday, and Sunday hours plus See Services, Gift Cards, and Shop Products buttons." width="1000" height="485" loading="lazy" decoding="async">
+                <img src="../assets/img/work/true-barbers-detail-800.webp" srcset="../assets/img/work/true-barbers-detail-800.webp 800w, ../assets/img/work/true-barbers-detail.webp 1000w" sizes="(max-width: 940px) 90vw, 840px" alt="True Barbers welcome section on a light background, with a bullet list of services and a dark shop-hours card showing Mon–Fri, Saturday, and Sunday hours plus See Services, Gift Cards, and Shop Products buttons." width="1000" height="485" loading="lazy" decoding="async">
               </div>
               <figcaption>Inside the homepage: a welcome section and a shop-hours card that keeps services, gift cards, and products one tap away.</figcaption>
             </figure>
@@ -242,7 +244,7 @@
                   <i></i><i></i><i></i>
                   <span>fischerlewislawncare.gt.tc</span>
                 </div>
-                <img src="../assets/img/work/fischer-lewis-lawn-care-800.webp" srcset="../assets/img/work/fischer-lewis-lawn-care-800.webp 800w, ../assets/img/work/fischer-lewis-lawn-care.webp 1200w" sizes="(max-width: 740px) 92vw, (max-width: 1080px) 48vw, 780px" alt="Fischer &amp; Lewis Lawn Care homepage: an ivory and green hero with diagonal stripes, the headline “A lawn that looks cared for, booked in under two minutes,” and buttons to book a service or see pricing." width="1200" height="750" loading="lazy" decoding="async">
+                <img src="../assets/img/work/fischer-lewis-lawn-care-800.webp" srcset="../assets/img/work/fischer-lewis-lawn-care-800.webp 800w, ../assets/img/work/fischer-lewis-lawn-care.webp 1200w" sizes="(max-width: 1300px) 92vw, 1220px" alt="Fischer &amp; Lewis Lawn Care homepage: an ivory and green hero with diagonal stripes, the headline “A lawn that looks cared for, booked in under two minutes,” and buttons to book a service or see pricing." width="1200" height="750" loading="lazy" decoding="async">
               </div>
             </figure>
 
@@ -258,7 +260,7 @@
                 <h3>The result</h3>
                 <p>A visitor can go from “I need my lawn mowed” to a submitted request in about two minutes, without picking up the phone. The services and pricing section keeps the crew's rates in one place and states it plainly: what you see is what you'll pay.</p>
 
-                <ul class="tag-list" style="margin-top:1.6rem;" aria-label="Project scope">
+                <ul class="tag-list u-mt-tags" aria-label="Project scope">
                   <li>Custom design</li>
                   <li>Hand-written HTML &amp; CSS</li>
                   <li>Responsive layout</li>
@@ -287,7 +289,7 @@
 
             <figure class="case-study__detail" data-reveal>
               <div class="case-study__detail-frame">
-                <img src="../assets/img/work/fischer-lewis-lawn-care-detail-800.webp" srcset="../assets/img/work/fischer-lewis-lawn-care-detail-800.webp 800w, ../assets/img/work/fischer-lewis-lawn-care-detail.webp 1000w" sizes="(max-width: 740px) 92vw, (max-width: 1080px) 46vw, 560px" alt="Fischer &amp; Lewis Lawn Care booking section: a dark green “Get on the schedule” panel with fields for service, full name, phone, email, service address, preferred date and time, notes, and an amber Request booking button." width="1000" height="639" loading="lazy" decoding="async">
+                <img src="../assets/img/work/fischer-lewis-lawn-care-detail-800.webp" srcset="../assets/img/work/fischer-lewis-lawn-care-detail-800.webp 800w, ../assets/img/work/fischer-lewis-lawn-care-detail.webp 1000w" sizes="(max-width: 940px) 90vw, 840px" alt="Fischer &amp; Lewis Lawn Care booking section: a dark green “Get on the schedule” panel with fields for service, full name, phone, email, service address, preferred date and time, notes, and an amber Request booking button." width="1000" height="639" loading="lazy" decoding="async">
               </div>
               <figcaption>The booking request form: choose a service, pick a date and time window, and send it — no account and no phone call needed.</figcaption>
             </figure>
@@ -306,7 +308,7 @@
         </div>
         <div>
           <p class="lead">Fischer Solutions is a young studio, so this page is short by design. Every project gets added here once it's actually live — no filler logos, no “concepts,” no made-up numbers. If you'd like to see your business next, I'd love to hear about it.</p>
-          <p style="margin:1.4rem 0 0;"><a class="link-arrow" href="../contact/">Start a conversation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+          <p class="u-mt-link"><a class="link-arrow" href="../contact/">Start a conversation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div>
       </div>
     </section>
@@ -346,6 +348,8 @@
             <li><a href="../work/">Work</a></li>
             <li><a href="../about/">About</a></li>
             <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+            <li><a href="../accessibility/">Accessibility</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -372,9 +376,9 @@
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Fischer Solutions. Hand-written in Indiana.</p>
         <p>
-          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers ↗</a>
+          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           &nbsp;·&nbsp;
-          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care ↗</a>
+          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </p>
       </div>
     </div>

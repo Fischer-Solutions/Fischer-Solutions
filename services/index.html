@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uW8F22sPXOpBDfyCxhrkJoaRbqulL0GCVKw1/hSkeTE='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Web Design Services &amp; Pricing | Fischer Solutions</title>
   <meta name="description" content="Hand-coded websites, redesigns, hosting, and local search setup for businesses around Whitestown, Indiana. Starter $150, Growth $200, Premium $300+.">
   <link rel="canonical" href="https://fischersolutions.nx.kg/services/">
@@ -43,7 +45,7 @@
     "url": "https://fischersolutions.nx.kg/services/",
     "name": "Services & Pricing — Fischer Solutions",
     "description": "Custom websites, website redesigns, hosting and care plans, and local search setup for local businesses in Boone and Hamilton County, Indiana.",
-    "isPartOf": { "@id": "https://fischersolutions.nx.kg/#business" },
+    "isPartOf": { "@type": "WebSite", "@id": "https://fischersolutions.nx.kg/#website", "url": "https://fischersolutions.nx.kg/", "name": "Fischer Solutions" },
     "about": { "@id": "https://fischersolutions.nx.kg/#business" },
     "mainEntity": {
       "@type": "ProfessionalService",
@@ -52,13 +54,19 @@
       "url": "https://fischersolutions.nx.kg/",
       "email": "contact@fischersolutions.nx.kg",
       "telephone": "+1-317-758-8631",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Whitestown",
+        "addressRegion": "IN",
+        "addressCountry": "US"
+      },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Website packages",
         "itemListElement": [
           { "@type": "Offer", "name": "Starter", "price": "150", "priceCurrency": "USD", "description": "One-page custom website, mobile-friendly layout, basic local SEO, contact form and map, one round of revisions." },
           { "@type": "Offer", "name": "Growth", "price": "200", "priceCurrency": "USD", "description": "Multi-page website up to five pages, booking or lead forms, Google Business Profile setup, content management, speed optimization, 30 days of support." },
-          { "@type": "Offer", "name": "Premium", "price": "300", "priceCurrency": "USD", "description": "Everything in Growth plus e-commerce and payments, automations, integrations, priority support and care, and conversion analytics. Starting at $300." }
+          { "@type": "Offer", "name": "Premium", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "300", "priceCurrency": "USD" }, "description": "Everything in Growth plus e-commerce and payments, automations, integrations, priority support and care, and conversion analytics. Starting at $300." }
         ]
       }
     },
@@ -103,11 +111,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav aria-label="Mobile">
       <div class="mobile-nav">
-        <a href="../">Home <span>01</span></a>
-        <a href="../services/" aria-current="page">Services <span>02</span></a>
-        <a href="../work/">Work <span>03</span></a>
-        <a href="../about/">About <span>04</span></a>
-        <a href="../contact/">Contact <span>05</span></a>
+        <a href="../">Home <span aria-hidden="true">01</span></a>
+        <a href="../services/" aria-current="page">Services <span aria-hidden="true">02</span></a>
+        <a href="../work/">Work <span aria-hidden="true">03</span></a>
+        <a href="../about/">About <span aria-hidden="true">04</span></a>
+        <a href="../contact/">Contact <span aria-hidden="true">05</span></a>
       </div>
     </nav>
     <div class="mobile-menu__foot">
@@ -164,7 +172,7 @@
               </i>
             </div>
             <div class="service-row__main">
-              <h2>Custom websites</h2>
+              <h3>Custom websites</h3>
               <p>A site built from a blank file to fit your business — its services, its customers, its voice. No stripped-back template and no upsell for the basics.</p>
             </div>
             <div class="service-row__side">
@@ -178,7 +186,7 @@
                 <li>Accessible, semantic markup</li>
                 <li>Basic on-page local search setup</li>
               </ul>
-              <p style="margin:1.5rem 0 0;"><a class="link-arrow" href="../contact/?package=notsure#contact-form">Ask about a new site <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+              <p class="u-mt-link"><a class="link-arrow" href="../contact/?package=notsure#contact-form">Ask about a new site <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
             </div>
           </article>
 
@@ -190,7 +198,7 @@
               </i>
             </div>
             <div class="service-row__main">
-              <h2>Website redesigns</h2>
+              <h3>Website redesigns</h3>
               <p>Already have a site? We keep the content and addresses that work, replace what doesn't, and move you over without losing the visitors you've earned.</p>
             </div>
             <div class="service-row__side">
@@ -203,7 +211,7 @@
                 <li>Faster pages and a better phone layout</li>
                 <li>A careful, tested switch-over</li>
               </ul>
-              <p style="margin:1.5rem 0 0;"><a class="link-arrow" href="../contact/?package=redesign#contact-form">Ask about a redesign <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+              <p class="u-mt-link"><a class="link-arrow" href="../contact/?package=redesign#contact-form">Ask about a redesign <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
             </div>
           </article>
 
@@ -215,7 +223,7 @@
               </i>
             </div>
             <div class="service-row__main">
-              <h2>Hosting, launch &amp; care</h2>
+              <h3>Hosting, launch &amp; care</h3>
               <p>The unglamorous part, handled. Your site lives on fast, reliable hosting and someone else — me — deals with the domains, the DNS, and the updates.</p>
             </div>
             <div class="service-row__side">
@@ -228,7 +236,7 @@
                 <li>Backups of your site files</li>
                 <li>A real person to call</li>
               </ul>
-              <p style="margin:1.5rem 0 0;"><a class="link-arrow" href="../contact/?package=care#contact-form">Ask about a care plan <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+              <p class="u-mt-link"><a class="link-arrow" href="../contact/?package=care#contact-form">Ask about a care plan <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
             </div>
           </article>
 
@@ -240,7 +248,7 @@
               </i>
             </div>
             <div class="service-row__main">
-              <h2>Local search setup</h2>
+              <h3>Local search setup</h3>
               <p>Most of your customers are searching within a few miles of home. This makes sure search engines can tell who you are, where you work, and what you offer.</p>
             </div>
             <div class="service-row__side">
@@ -253,7 +261,7 @@
                 <li>Service-area and location wording</li>
                 <li>An honest report — no guaranteed rankings</li>
               </ul>
-              <p style="margin:1.5rem 0 0;"><a class="link-arrow" href="../contact/?package=local-search#contact-form">Ask about local search <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+              <p class="u-mt-link"><a class="link-arrow" href="../contact/?package=local-search#contact-form">Ask about local search <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
             </div>
           </article>
         </div>
@@ -270,14 +278,14 @@
             <p class="lead">Every business is a little different, so treat these as starting points — not rigid boxes. Tell me what you need and I'll put together a flat quote that fits before any work begins.</p>
           </div>
           <div class="section-head__aside">
-            <p class="mono-label" style="margin:0;">One-time project pricing · USD</p>
+            <p class="mono-label u-m0">One-time project pricing · USD</p>
           </div>
         </div>
 
         <div class="pricing-grid">
           <!-- Starter -->
           <article class="price-card" data-reveal>
-            <p class="price-card__name">Starter</p>
+            <h3 class="price-card__name">Starter</h3>
             <p class="price-card__price">$150</p>
             <p class="price-card__desc">A sharp one-page site that tells people who you are, what you do, and how to reach you.</p>
             <ul class="price-card__features">
@@ -295,8 +303,8 @@
 
           <!-- Growth -->
           <article class="price-card price-card--featured" data-reveal>
-            <span class="price-card__badge">Most popular</span>
-            <p class="price-card__name">Growth</p>
+            <span class="price-card__badge">Recommended</span>
+            <h3 class="price-card__name">Growth</h3>
             <p class="price-card__price">$200</p>
             <p class="price-card__desc">For established businesses that need room to explain what they offer — and turn visitors into inquiries.</p>
             <ul class="price-card__features">
@@ -316,7 +324,7 @@
 
           <!-- Premium -->
           <article class="price-card" data-reveal>
-            <p class="price-card__name">Premium</p>
+            <h3 class="price-card__name">Premium</h3>
             <p class="price-card__price">$300<small>+ starting at</small></p>
             <p class="price-card__desc">For businesses ready to sell, automate, and grow — built around how you actually operate.</p>
             <ul class="price-card__features">
@@ -349,7 +357,7 @@
           </div>
         </div>
 
-        <ol class="process-grid" style="list-style:none;padding:0;margin:0;">
+        <ol class="process-grid">
           <li class="process-step" data-reveal>
             <span class="process-step__num">01 / Talk</span>
             <h3>We start with a conversation</h3>
@@ -374,7 +382,7 @@
 
         <div class="price-callout price-callout--paper" data-reveal>
           <div class="price-callout__price">
-            <small>Most popular</small>
+            <small>Recommended</small>
             <strong>$200</strong>
           </div>
           <div class="price-callout__copy">
@@ -503,6 +511,8 @@
             <li><a href="../work/">Work</a></li>
             <li><a href="../about/">About</a></li>
             <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+            <li><a href="../accessibility/">Accessibility</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -529,9 +539,9 @@
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Fischer Solutions. Hand-written in Indiana.</p>
         <p>
-          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers ↗</a>
+          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           &nbsp;·&nbsp;
-          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care ↗</a>
+          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </p>
       </div>
     </div>

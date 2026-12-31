@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fischer Solutions â€” hand-written stylesheet
+   Fischer Solutions — hand-written stylesheet
    No frameworks. No templates. Just CSS.
    ========================================================================== */
 
@@ -36,6 +36,7 @@
   --success: #175c3a;
   --line: rgba(11, 20, 36, 0.13);
   --line-strong: rgba(11, 20, 36, 0.24);
+  --field-line: rgba(11, 20, 36, 0.55);
   --on-ink: rgba(250, 247, 240, 0.7);
   --on-ink-line: rgba(250, 247, 240, 0.16);
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -129,9 +130,6 @@ h4 {
   letter-spacing: -0.045em;
 }
 
-p {
-}
-
 ul,
 ol {
   margin-top: 0;
@@ -150,7 +148,8 @@ ol {
 
 .section--ink :focus-visible,
 .site-footer :focus-visible,
-.cta-band :focus-visible {
+.cta-band :focus-visible,
+.price-card--featured :focus-visible {
   outline-color: var(--paper-light);
 }
 
@@ -188,11 +187,6 @@ ol {
 
 .wrap {
   width: min(100% - (2 * var(--gutter)), var(--container));
-  margin-inline: auto;
-}
-
-.wrap--narrow {
-  width: min(100% - (2 * var(--gutter)), 940px);
   margin-inline: auto;
 }
 
@@ -267,7 +261,8 @@ ol {
   line-height: 1.68;
 }
 
-.section--ink .lead {
+.section--ink .lead,
+.why .lead {
   color: var(--on-ink);
 }
 
@@ -327,7 +322,7 @@ ol {
 .mono-label {
   margin: 0 0 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.6;
@@ -417,18 +412,6 @@ ol {
   --btn-bg: var(--paper-light);
   --btn-fg: var(--ink);
   --btn-bd: var(--paper-light);
-}
-
-.btn--paper {
-  --btn-bg: var(--paper-light);
-  --btn-fg: var(--ink);
-  --btn-bd: var(--paper-light);
-}
-
-.btn--paper:hover {
-  --btn-bg: var(--magenta);
-  --btn-fg: var(--ink);
-  --btn-bd: var(--magenta);
 }
 
 .btn--sm {
@@ -643,7 +626,7 @@ ol {
 
 .mobile-nav a span {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--ink-soft);
@@ -718,23 +701,25 @@ ol {
 .footer-col h3 {
   margin: 0 0 1.05rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: rgba(250, 247, 240, 0.48);
+  color: rgba(250, 247, 240, 0.62);
 }
 
 .footer-col ul {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.16rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .footer-col a {
+  display: inline-block;
+  padding-block: 0.22rem;
   color: rgba(250, 247, 240, 0.86);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -765,11 +750,11 @@ ol {
   gap: 0.75rem 1.5rem;
   padding-top: 1.65rem;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.09em;
   line-height: 1.6;
   text-transform: uppercase;
-  color: rgba(250, 247, 240, 0.48);
+  color: rgba(250, 247, 240, 0.62);
 }
 
 .footer-bottom p {
@@ -777,6 +762,8 @@ ol {
 }
 
 .footer-bottom a {
+  display: inline-block;
+  padding-block: 0.3rem;
   color: rgba(250, 247, 240, 0.7);
   text-decoration: none;
 }
@@ -865,7 +852,7 @@ ol {
   margin: 0;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   line-height: 1.65;
   text-transform: uppercase;
@@ -1067,7 +1054,7 @@ ol {
   margin-left: 0.3rem;
   vertical-align: -0.16em;
   background: var(--magenta);
-  animation: blink 1.1s steps(1) infinite;
+  animation: blink 1.1s steps(1) 4;
 }
 
 @keyframes blink {
@@ -1234,7 +1221,7 @@ ol {
 .proof__item span {
   color: var(--on-ink);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -1336,7 +1323,7 @@ ol {
   margin: 0 0 0.8rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -1377,7 +1364,7 @@ ol {
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1444,7 +1431,7 @@ ol {
   padding-bottom: 2.3rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1499,7 +1486,7 @@ ol {
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.07em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1571,7 +1558,7 @@ ol {
   display: block;
   margin-top: 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-style: normal;
   font-weight: 500;
   letter-spacing: 0.11em;
@@ -1596,7 +1583,7 @@ ol {
   padding-top: 0.32rem;
   color: var(--magenta);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
 }
 
@@ -1618,6 +1605,9 @@ ol {
 /* ---------- Process ---------- */
 .process-grid {
   display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1.5px solid var(--ink);
 }
@@ -1649,20 +1639,12 @@ ol {
   background: var(--magenta);
 }
 
-.process-step--paper2::before {
-  background: var(--paper-2);
-}
-
-.process-step--paper2:first-child::before {
-  background: var(--magenta);
-}
-
 .process-step__num {
   display: block;
   margin-bottom: 1.15rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -1713,7 +1695,7 @@ ol {
 .price-callout__price small {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1803,7 +1785,7 @@ ol {
   z-index: 3;
   width: clamp(5.2rem, 9vw, 6.6rem);
   filter: drop-shadow(3px 4px 0 var(--ink));
-  animation: spin 34s linear infinite;
+  animation: spin 4.8s var(--ease) 1;
 }
 
 @keyframes spin {
@@ -1843,7 +1825,7 @@ ol {
   padding-top: 0.25rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.11em;
   line-height: 1.6;
   text-align: right;
@@ -1881,7 +1863,7 @@ ol {
 .id-card__rows dt {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.11em;
   line-height: 1.75;
   text-transform: uppercase;
@@ -1892,6 +1874,11 @@ ol {
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.45;
+}
+
+/* Keep the last row clear of the seal that overlaps the card corner. */
+.id-card__rows div:last-child dd {
+  padding-right: 3.5rem;
 }
 
 /* ---------- FAQ ---------- */
@@ -2044,7 +2031,7 @@ ol {
 .cta-band__seal {
   width: clamp(13rem, 22vw, 20rem);
   filter: drop-shadow(10px 12px 0 rgba(0, 0, 0, 0.32));
-  animation: spin 38s linear infinite;
+  animation: spin 4.8s var(--ease) 1;
 }
 
 /* ---------- Inner page hero ---------- */
@@ -2146,15 +2133,17 @@ ol {
 .page-hero__aside dt {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 .page-hero__aside dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.02em;
   line-height: 1.5;
@@ -2184,7 +2173,7 @@ ol {
   padding-top: 0.3rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
 }
 
@@ -2264,11 +2253,6 @@ ol {
   box-shadow: 0 0 0 1px var(--ink);
 }
 
-.feature-list--2col {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.75rem;
-}
-
 .section--ink .feature-list li::before {
   box-shadow: 0 0 0 1px var(--paper-light);
 }
@@ -2324,7 +2308,7 @@ ol {
   background: var(--magenta);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.11em;
   line-height: 1.4;
@@ -2332,10 +2316,11 @@ ol {
 }
 
 .price-card__name {
+  line-height: 1.65;
   margin: 0 0 1rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -2360,7 +2345,7 @@ ol {
 .price-card__price small {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2608,7 +2593,7 @@ ol {
 .fact-list dt {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.11em;
   line-height: 1.85;
   text-transform: uppercase;
@@ -2634,7 +2619,7 @@ ol {
   margin: 0.8rem 0 0;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
   line-height: 1.5;
   text-align: center;
@@ -2666,13 +2651,13 @@ ol {
   margin-top: 0.85rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.05em;
   line-height: 1.6;
 }
 
 .case-study__detail figcaption::before {
-  content: "â†³";
+  content: "↳";
   flex: none;
   color: var(--magenta-deep);
 }
@@ -2735,7 +2720,7 @@ ol {
   display: block;
   margin-top: 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-style: normal;
   font-weight: 500;
   letter-spacing: 0.11em;
@@ -2789,7 +2774,7 @@ ol {
   margin-bottom: 1.7rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.13em;
 }
 
@@ -2831,7 +2816,7 @@ ol {
   margin-bottom: 1.35rem;
   color: var(--magenta);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
 }
 
@@ -2871,7 +2856,7 @@ ol {
   border-radius: 999px;
   background: var(--paper-light);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.4;
@@ -3091,7 +3076,7 @@ ol {
   margin: 0 0 0.2rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -3240,7 +3225,7 @@ a.contact-method__value {
   gap: 0.75rem;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   line-height: 1.5;
@@ -3254,7 +3239,7 @@ a.contact-method__value {
 
 .field label small {
   color: var(--ink-soft);
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
 }
@@ -3265,18 +3250,18 @@ a.contact-method__value {
   width: 100%;
   min-width: 0;
   padding: 0.82rem 0.92rem;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--field-line);
   border-radius: 12px;
   background: #fffdf8;
   color: var(--ink);
-  font-size: 0.97rem;
+  font-size: 1rem;
   line-height: 1.45;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #7d8696;
+  color: #636d7e;
   opacity: 1;
 }
 
@@ -3304,7 +3289,8 @@ a.contact-method__value {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
   border-color: var(--ink);
   background-color: #fff;
   box-shadow: 0 0 0 3px rgba(240, 0, 216, 0.32);
@@ -3365,6 +3351,20 @@ a.contact-method__value {
 
 .form-status a {
   font-weight: 650;
+}
+
+.form-status--info {
+  border-color: var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.form-status p {
+  margin: 0;
+}
+
+.form-status .btn {
+  margin-top: 0.8rem;
 }
 
 .form-honeypot {
@@ -3449,6 +3449,118 @@ a.contact-method__value {
   background-image: linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 72px 72px;
+}
+
+.message-page__note {
+  margin-top: 2.2rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.helpful-links {
+  margin-top: 2.4rem;
+}
+
+.helpful-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.helpful-links a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+/* ---------- Privacy + accessibility pages ---------- */
+.legal-copy > * {
+  max-width: 68ch;
+}
+
+.legal-copy h2 {
+  margin: 2.4rem 0 0.8rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.04em;
+}
+
+.legal-copy p,
+.legal-copy li {
+  margin-bottom: 0.9rem;
+  color: var(--ink-soft);
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.legal-copy .mono-label {
+  font-size: 0.6875rem;
+}
+
+.legal-copy ul {
+  padding-left: 1.3rem;
+}
+
+.legal-copy a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Small spacing helpers ---------- */
+.u-m0 {
+  margin: 0;
+}
+
+.u-mt-link {
+  margin: 1.5rem 0 0;
+}
+
+.lead.u-mt-lead {
+  margin-top: 1.35rem;
+}
+
+.tag-list.u-mt-tags {
+  margin-top: 1.6rem;
+}
+
+.section-title.u-mb-title {
+  margin-bottom: 1.7rem;
+}
+
+.story-copy .u-mt-after-quote {
+  margin-top: 2.2rem;
+}
+
+.story-copy .u-mt-signature {
+  margin-top: 2rem;
+}
+
+.required-mark {
+  color: var(--magenta-deep);
+  font-style: normal;
+}
+
+/* ---------- Without JavaScript ----------
+   The menu button needs a script, so show the plain links instead. */
+html:not(.js) .nav-toggle {
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  html:not(.js) .header-inner {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.75rem;
+  }
+
+  html:not(.js) .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+  }
 }
 
 /* ---------- Rendering performance ----------
@@ -3574,7 +3686,7 @@ html:not(.has-hash) main > .cta-band {
   .story-grid,
   .local-grid,
   .contact-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 3rem);
   }
 
@@ -3797,10 +3909,6 @@ html:not(.has-hash) main > .cta-band {
 
   .field--full {
     grid-column: auto;
-  }
-
-  .feature-list--2col {
-    grid-template-columns: 1fr;
   }
 
   .hero-art {
@@ -4100,7 +4208,7 @@ html:not(.has-hash) main > .cta-band {
   }
 
   .case-study__detail figcaption {
-    font-size: 0.6rem;
+    font-size: 0.6875rem;
   }
 
   .stack-grid {

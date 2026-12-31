@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uW8F22sPXOpBDfyCxhrkJoaRbqulL0GCVKw1/hSkeTE='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Page Not Found (404) | Fischer Solutions</title>
   <meta name="description" content="That page isn't on the map. Head back to the Fischer Solutions homepage or find services, work, and contact links here.">
   <meta name="robots" content="noindex, follow">
@@ -56,11 +58,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav aria-label="Mobile">
       <div class="mobile-nav">
-        <a href="/">Home <span>01</span></a>
-        <a href="/services/">Services <span>02</span></a>
-        <a href="/work/">Work <span>03</span></a>
-        <a href="/about/">About <span>04</span></a>
-        <a href="/contact/">Contact <span>05</span></a>
+        <a href="/">Home <span aria-hidden="true">01</span></a>
+        <a href="/services/">Services <span aria-hidden="true">02</span></a>
+        <a href="/work/">Work <span aria-hidden="true">03</span></a>
+        <a href="/about/">About <span aria-hidden="true">04</span></a>
+        <a href="/contact/">Contact <span aria-hidden="true">05</span></a>
       </div>
     </nav>
     <div class="mobile-menu__foot">
@@ -90,8 +92,8 @@
           </a>
           <a class="btn btn--ghost" href="/contact/">Tell me what you were looking for</a>
         </div>
-        <nav aria-label="Helpful links" style="margin-top:2.4rem;">
-          <ul style="display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.6rem;margin:0;padding:0;list-style:none;font-weight:600;">
+        <nav aria-label="Helpful links" class="helpful-links">
+          <ul>
             <li><a href="/services/">Services &amp; pricing</a></li>
             <li><a href="/work/">Work</a></li>
             <li><a href="/about/">About</a></li>
@@ -117,6 +119,8 @@
             <li><a href="/work/">Work</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -143,9 +147,9 @@
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Fischer Solutions. Hand-written in Indiana.</p>
         <p>
-          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers ↗</a>
+          <a href="https://truebarbers.fischersolutions.nx.kg" target="_blank" rel="noopener">True Barbers <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           &nbsp;·&nbsp;
-          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care ↗</a>
+          <a href="https://fischerlewislawncare.gt.tc/" target="_blank" rel="noopener">Fischer &amp; Lewis Lawn Care <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </p>
       </div>
     </div>
