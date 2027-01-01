@@ -1,21 +1,21 @@
-# Website variants
+# Website designs
 
-Three complete replacements for the current site. Each folder is a whole website with its own pages, stylesheet, script, fonts and images. Plain HTML, CSS and JavaScript, no build step. The facts, prices and client details come from the current site.
+Two complete redesigns of the site. Each folder has its own pages, stylesheet, script, fonts and images. Plain HTML, CSS and JavaScript, no build step. Facts, prices and client details come from the current site. The scenes are 3D renders with the real client sites on the screens.
 
 | Folder | Idea |
 | --- | --- |
-| `1-main-street/` | An illustrated street. The two client sites appear in a barbershop window and on a lawn care trailer, and a shop awning runs across every page. |
-| `2-written-quote/` | A three-part quote pad. Starter, Growth and Premium are the white, yellow and pink sheets, with prices in handwriting. |
-| `3-big-mark/` | The FS logo mark, blown up and cropped differently on each page, in magenta and navy with very large type. |
+| `after-hours/` | A desk at night. The laptop opens as you scroll and shows the True Barbers site. |
+| `daylight/` | A sunlit plaster and stone set with the FS mark as a solid object beside both client sites. |
 
-## Pages in each
-
-Home, Services, four service pages, Pricing, Work, two case studies, Process, About, FAQ, Contact, Privacy, Accessibility, thank-you and 404.
+Pages in each: Home, Work, two case studies, Services, Pricing, Process, About, FAQ, Contact, thank-you, Privacy, Accessibility.
 
 ## Preview
 
-From the repository root, run `python3 -m http.server 4173` and open `http://127.0.0.1:4173/variants/1-main-street/` (or another folder).
+From the repository root, run `python3 -m http.server 4173` and open `http://127.0.0.1:4173/variants/after-hours/` or `http://127.0.0.1:4173/variants/daylight/`.
 
-## Use one
+## Before one goes live
 
-Replace the site files at the repository root with the contents of the chosen folder. Keep `CNAME`, `.github/`, `brand-assets/` and the `.md` files. Old page addresses still work, and so do the package links such as `/contact/?package=growth`. Delete `variants/` before merging to `main`, because everything on `main` except `.md` files and `brand-assets/` is published.
+- Redirect the four old `/services/<name>/` addresses to the matching section of `/services/`.
+- Carry over the 404 page, sitemap, social share image, structured data and web manifest.
+- Keep `CNAME`, `.github/`, `brand-assets/` and the `.md` files.
+- Delete `variants/` before merging to `main`, because almost everything on `main` is published.
