@@ -49,10 +49,15 @@
      2. The camera moves in, and real page images are fitted to the laptop screen.
      3. The True Barbers page scrolls on that screen, then Fischer & Lewis slides up. */
   var hero = doc.getElementById("hero");
-  if (hero && !still) {
+  var startScene = function () {
     var stage = hero.querySelector(".stick"), rig = hero.querySelector(".rig"), canvas = doc.getElementById("seq");
     var ctx = canvas.getContext("2d"), screen = hero.querySelector(".screen");
-    var page = screen.querySelector(".pg"), bar = screen.querySelector(".bar"), second = screen.querySelector(".two");
+    var layer = function (name, height) {
+      var img = new Image(1440, height);
+      img.alt = ""; img.className = name;
+      return screen.appendChild(img);
+    };
+    var page = layer("page", 3756), bar = layer("bar", 166), second = layer("second", 900);
     var copy = hero.querySelector(".copy"), shade = hero.querySelector(".shade"), cue = hero.querySelector(".cue"), caps = hero.querySelectorAll(".cap");
     var COUNT = Number(canvas.getAttribute("data-count")), LAST = COUNT - 1, frames = [], drawn = -1;
     // Where the laptop screen sits in the last frame, as fractions of its width and height.
@@ -127,19 +132,39 @@
     };
     var go = function () { if (!running) { running = true; window.requestAnimationFrame(step); } };
 
-    size();
-    // First and last frames, then wider gaps before smaller ones, so scrolling works early.
-    // Phones load every other frame.
-    var order = [0, LAST];
-    (narrow ? [16, 8, 4, 2] : [16, 8, 4, 2, 1]).forEach(function (gap) { for (var i = 0; i < COUNT; i += gap) if (order.indexOf(i) < 0) order.push(i); });
-    order.forEach(function (i) {
-      var img = new Image();
-      img.onload = function () { img.ok = true; go(); };
-      img.src = canvas.getAttribute("data-src") + (i < 10 ? "0" : "") + i + ".webp";
-      frames[i] = img;
-    });
+    size(); go();
+    // Nothing heavy loads until the page itself has finished. Then the first and last
+    // frames, then every 8th, 4th, 2nd and the rest, so scrolling works early.
+    // Phones get a smaller set, and data-saver or slow connections get a quarter of the frames.
+    var load = function () {
+      var net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || "");
+      var base = canvas.getAttribute(W * Math.min(window.devicePixelRatio || 1, 2) <= 1300 || VW <= 760 ? "data-small" : "data-src");
+      [page, bar, second].forEach(function (img) { img.src = screen.getAttribute("data-" + img.className); });
+      var order = [0, LAST];
+      (slow ? [4] : [8, 4, 2, 1]).forEach(function (gap) { for (var i = 0; i < COUNT; i += gap) if (order.indexOf(i) < 0) order.push(i); });
+      order.forEach(function (i) {
+        var img = new Image();
+        img.decoding = "async";
+        img.onload = function () { (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(function () { img.ok = true; go(); }); };
+        img.src = base + (i < 10 ? "0" : "") + i + ".webp";
+        frames[i] = img;
+      });
+    };
+    if (doc.readyState === "complete") load(); else window.addEventListener("load", load);
     window.addEventListener("scroll", go, { passive: true });
     window.addEventListener("resize", function () { size(); go(); });
+  };
+  if (hero && !still) startScene();
+  else if (hero) {
+    // Reduced motion is set on this device: show the still scene, and let the visitor choose.
+    var play = hero.querySelector(".play");
+    play.hidden = false;
+    play.addEventListener("click", function () {
+      doc.documentElement.classList.add("play-on");
+      play.hidden = true;
+      window.scrollTo(0, 0);
+      startScene();
+    });
   }
 
   /* ---------- Contact form ---------- */
