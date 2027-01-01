@@ -21,87 +21,126 @@
     if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
   });
 
-  /* ---------- Scroll-driven parts ---------- */
+  /* ---------- Small scroll effects ---------- */
   var header = doc.querySelector(".top");
-  var hero = doc.getElementById("hero");
-  var canvas = doc.getElementById("seq");
-  var copy = doc.querySelector(".stick .copy");
-  var cap = doc.querySelector(".cap");
   var words = doc.getElementById("words");
-  var steps = doc.querySelector(".proc ol");
-  var COUNT = 32, frames = [], current = -1, ctx = null;
-  var play = Boolean(hero && canvas && !still && window.matchMedia("(min-width: 761px)").matches);
-
   if (words && !still) {
     words.innerHTML = words.textContent.split(" ").map(function (w) { return "<span class=\"dim\">" + w + "</span>"; }).join(" ");
     words = words.querySelectorAll("span");
   } else { words = null; }
 
-  // Draw the nearest frame that has loaded, covering the canvas.
-  var draw = function (index) {
-    var best = -1;
-    for (var d = 0; d < COUNT && best < 0; d++) {
-      if (frames[index - d] && frames[index - d].ok) best = index - d;
-      else if (frames[index + d] && frames[index + d].ok) best = index + d;
-    }
-    if (best < 0 || best === current) return;
-    current = best;
-    var img = frames[best], w = canvas.width, h = canvas.height;
-    var s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-    ctx.drawImage(img, (w - img.naturalWidth * s) / 2, (h - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
-    canvas.classList.add("ready");
-  };
-  var size = function () {
-    var r = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(canvas.clientWidth * r);
-    canvas.height = Math.round(canvas.clientHeight * r);
-    current = -1;
-  };
-
   var ticking = false;
   var update = function () {
     ticking = false;
-    var vh = window.innerHeight;
     header.classList.toggle("on", window.scrollY > 24);
-    if (play) {
-      var p = clamp(window.scrollY / (hero.offsetHeight - vh));
-      draw(Math.round(clamp(p / 0.86) * (COUNT - 1)));
-      var out = clamp((p - 0.12) / 0.2);
-      copy.style.opacity = String(1 - out);
-      copy.style.transform = "translateY(" + -28 * out + "px)";
-      copy.style.visibility = out === 1 ? "hidden" : "visible";
-      var inn = clamp((p - 0.78) / 0.12);
-      cap.style.opacity = String(inn);
-      cap.classList.toggle("show", inn > 0);
-    }
     if (words) {
-      var b = words[0].parentNode.getBoundingClientRect();
+      var vh = window.innerHeight, b = words[0].parentNode.getBoundingClientRect();
       var n = clamp((vh * 0.82 - b.top) / (b.height + vh * 0.3)) * words.length;
       words.forEach(function (w, i) { w.classList.toggle("dim", i >= n); });
     }
-    if (steps && !still) {
-      var t = steps.getBoundingClientRect().top;
-      steps.style.setProperty("--p", clamp((vh * 0.9 - t) / (vh * 0.6)).toFixed(3));
-    }
   };
   var request = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  update();
 
-  if (play) {
-    ctx = canvas.getContext("2d");
+  /* ---------- Laptop scene ----------
+     1. The lid opens: pre-rendered frames drawn to a canvas.
+     2. The camera moves in, and real page images are fitted to the laptop screen.
+     3. The True Barbers page scrolls on that screen, then Fischer & Lewis slides up. */
+  var hero = doc.getElementById("hero");
+  if (hero && !still) {
+    var stage = hero.querySelector(".stick"), rig = hero.querySelector(".rig"), canvas = doc.getElementById("seq");
+    var ctx = canvas.getContext("2d"), screen = hero.querySelector(".screen");
+    var page = screen.querySelector(".pg"), bar = screen.querySelector(".bar"), second = screen.querySelector(".two");
+    var copy = hero.querySelector(".copy"), shade = hero.querySelector(".shade"), cue = hero.querySelector(".cue"), caps = hero.querySelectorAll(".cap");
+    var COUNT = Number(canvas.getAttribute("data-count")), LAST = COUNT - 1, frames = [], drawn = -1;
+    // Where the laptop screen sits in the last frame, as fractions of its width and height.
+    var TL = [0.24866, 0.18511], TR = [0.75134, 0.18511], BR = [0.76326, 0.74336], BL = [0.23674, 0.74336];
+    var SW = 1440, SH = 900, PAGE = 3756, W, H, VW, VH, narrow;
+    var span = function (p, a, b) { return clamp((p - a) / (b - a)); };
+    var soft = function (t) { return t * t * (3 - 2 * t); };
+    var mix = function (a, b, t) { return a + (b - a) * t; };
+
+    // Perspective transform that maps the SW x SH page onto the four screen corners.
+    var fit = function () {
+      var p = [TL, TR, BR, BL].map(function (c) { return [c[0] * W, c[1] * H]; });
+      var dx1 = p[1][0] - p[2][0], dx2 = p[3][0] - p[2][0], sx = p[0][0] - p[1][0] + p[2][0] - p[3][0];
+      var dy1 = p[1][1] - p[2][1], dy2 = p[3][1] - p[2][1], sy = p[0][1] - p[1][1] + p[2][1] - p[3][1];
+      var det = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / det, h = (dx1 * sy - sx * dy1) / det;
+      var a = p[1][0] - p[0][0] + g * p[1][0], b = p[3][0] - p[0][0] + h * p[3][0];
+      var d = p[1][1] - p[0][1] + g * p[1][1], e = p[3][1] - p[0][1] + h * p[3][1];
+      screen.style.transform = "matrix3d(" + [a / SW, d / SW, 0, g / SW, b / SH, e / SH, 0, h / SH, 0, 0, 1, 0, p[0][0], p[0][1], 0, 1].join(",") + ")";
+    };
+    var size = function () {
+      W = rig.offsetWidth; H = rig.offsetHeight; VW = stage.clientWidth; VH = stage.clientHeight; narrow = VW / VH < 1.1;
+      var r = Math.min(window.devicePixelRatio || 1, 2, 2240 / W);
+      canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
+      drawn = -1; fit();
+    };
+    // Draw the nearest frame that has loaded.
+    var draw = function (index) {
+      for (var d = 0; d < COUNT; d++) {
+        var f = frames[index - d], g = frames[index + d];
+        var best = f && f.ok ? index - d : g && g.ok ? index + d : -1;
+        if (best < 0) continue;
+        if (best !== drawn) { drawn = best; ctx.drawImage(frames[best], 0, 0, canvas.width, canvas.height); canvas.classList.add("ready"); }
+        return;
+      }
+    };
+    var fade = function (el, v) { el.style.opacity = v.toFixed(3); el.style.visibility = v > 0 ? "visible" : "hidden"; };
+
+    var render = function (p) {
+      draw(Math.round(span(p, 0, 0.34) * LAST));
+      var gone = soft(span(p, 0.03, 0.11));
+      fade(copy, 1 - gone); fade(shade, 1 - gone); copy.style.transform = "translateY(" + -28 * gone + "px)";
+      fade(cue, 1 - span(p, 0.005, 0.04));
+
+      var near = soft(span(p, 0.3, 0.46));
+      var zoom = narrow ? 0.95 * VW / (0.5146 * W) : Math.min(0.62 * VH / (0.5583 * H), 0.86 * VW / (0.5146 * W));
+      // Keep the laptop below the headline on phones, then bring it to the middle.
+      var startX = narrow ? 0.07 * W : 0, startY = narrow ? 0.235 * VH : 0;
+      var middle = narrow ? 0.46 * VH : Math.max(0.45 * VH, 0.31 * VH + 110);
+      var endY = middle - VH / 2 + 0.0357 * H;
+      rig.style.transform = "translate(" + startX * (1 - span(p, 0, 0.26)) + "px," + mix(mix(startY, narrow ? 0 : startY, gone), endY, near) + "px) scale(" + mix(1, Math.max(zoom, 1), near) + ")";
+
+      fade(screen, span(p, 0.335, 0.375));
+      var y = span(p, 0.42, 0.8) * (PAGE - SH);
+      page.style.transform = "translateY(" + -y + "px)";
+      var swap = soft(span(p, 0.82, 0.9)) * -SH;
+      second.style.transform = "translateY(" + (SH + swap) + "px)";
+      bar.style.transform = "translateY(" + swap + "px)";
+      page.style.marginTop = swap + "px";
+
+      var one = span(p, 0.4, 0.45) * (1 - span(p, 0.81, 0.84)), two = span(p, 0.88, 0.92);
+      fade(caps[0], one); fade(caps[1], two);
+    };
+
+    // Ease towards the scroll position so wheel steps don't show as jumps.
+    var shown = -1, running = false;
+    var target = function () { return clamp((window.scrollY - hero.offsetTop) / (hero.offsetHeight - VH)); };
+    var step = function () {
+      var t = target();
+      shown = shown < 0 || Math.abs(t - shown) < 0.0004 ? t : shown + (t - shown) * 0.16;
+      render(shown);
+      if (shown !== t) window.requestAnimationFrame(step); else running = false;
+    };
+    var go = function () { if (!running) { running = true; window.requestAnimationFrame(step); } };
+
     size();
-    // First frame, then every fourth, then the gaps, so scrubbing works early.
-    var order = [0];
-    [4, 2, 1].forEach(function (gap) { for (var i = 0; i < COUNT; i += gap) if (order.indexOf(i) < 0) order.push(i); });
+    // First and last frames, then wider gaps before smaller ones, so scrolling works early.
+    // Phones load every other frame.
+    var order = [0, LAST];
+    (narrow ? [16, 8, 4, 2] : [16, 8, 4, 2, 1]).forEach(function (gap) { for (var i = 0; i < COUNT; i += gap) if (order.indexOf(i) < 0) order.push(i); });
     order.forEach(function (i) {
       var img = new Image();
-      img.onload = function () { img.ok = true; current = -1; request(); };
+      img.onload = function () { img.ok = true; go(); };
       img.src = canvas.getAttribute("data-src") + (i < 10 ? "0" : "") + i + ".webp";
       frames[i] = img;
     });
+    window.addEventListener("scroll", go, { passive: true });
+    window.addEventListener("resize", function () { size(); go(); });
   }
-  window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", function () { if (play) size(); request(); });
-  update();
 
   /* ---------- Contact form ---------- */
   var form = doc.getElementById("contactForm");
