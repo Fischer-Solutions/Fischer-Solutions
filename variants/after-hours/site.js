@@ -2,7 +2,6 @@
 (function () {
   "use strict";
   var doc = document;
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
 
   doc.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
@@ -23,7 +22,7 @@
   /* ---------- Small scroll effects ---------- */
   var header = doc.querySelector(".top");
   var words = doc.getElementById("words");
-  if (words && !still) {
+  if (words) {
     words.innerHTML = words.textContent.split(" ").map(function (w) { return "<span class=\"dim\">" + w + "</span>"; }).join(" ");
     words = words.querySelectorAll("span");
   } else { words = null; }
@@ -43,12 +42,104 @@
   window.addEventListener("resize", request);
   update();
 
+  /* ---------- Scroll effects ----------
+     Each entry marks elements with data-fx and keeps their progress from 0 to 1 in --p.
+     The stylesheet decides what the progress moves, using only transforms and opacity.
+       enter  plays while the element comes up from the bottom edge
+       grow   the same, over a longer stretch, for pictures
+       pass   runs from the moment it appears until it has left
+     Everything follows the scroll position, so it plays backwards too and nothing can stay hidden.
+     Without JavaScript no element is marked, and the page is simply still. */
+  var EFFECTS = [
+    ["grow", "pull", ".work article:first-child figure"],
+    ["grow", "frame", ".work .day figure, .wl article + article figure, .tb.gr img"],
+    ["pass", "drift", ".about figure, .ban, .ab figure"],
+    ["enter", "rise", ".svc > h2, .hd > *, .faq > h2, .aft h2, .bio > h2, .meta > *, .about .wide > div, .wl a > div, .cs .st section, .sl section > div:first-child, .nx a"],
+    ["enter", "row", ".srows a, .faq details, .sl li, .sl details, .ways a, .cs dl > div"],
+    ["enter", "roll", ".strip a"],
+    ["enter", "step", ".aft li, .bio p"],
+    ["light", "light", ".proc li"],
+    ["enter", "words", ".end h2"]
+  ];
+  var effects = function () {
+    var items = [], shown = -1, running = false, top = 0, vh = 0;
+    doc.querySelectorAll(".end h2").forEach(function (h) {
+      h.innerHTML = h.textContent.split(" ").map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
+      h.querySelectorAll("span").forEach(function (w, i) { w.style.setProperty("--i", String(i)); });
+    });
+    EFFECTS.forEach(function (e) {
+      doc.querySelectorAll(e[2]).forEach(function (el) {
+        el.setAttribute("data-fx", e[1]);
+        el.style.setProperty("--i", String(Array.prototype.indexOf.call(el.parentNode.children, el) % 3));
+        items.push({ el: el, kind: e[0], p: -1 });
+      });
+    });
+    // The True Barbers window scrolls itself as it goes by, until the visitor takes over.
+    var win = doc.querySelector(".cs ~ .tb .win"), own = false;
+    if (win) {
+      items.push({ el: win, kind: "window", p: -1 });
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (n) { win.addEventListener(n, function () { own = true; }, { passive: true }); });
+    }
+    // Positions come from the layout, not the moving boxes, so effects never feed back into themselves.
+    // A sticky box is measured by its neighbour, which stays put.
+    var place = function (el) {
+      var y = 0;
+      for (; el; el = el.offsetParent) {
+        if (el.nextElementSibling && getComputedStyle(el).position === "sticky") el = el.nextElementSibling;
+        y += el.offsetTop;
+      }
+      return y;
+    };
+    var measure = function () {
+      vh = window.innerHeight;
+      var max = Math.max(1, doc.documentElement.scrollHeight - vh);
+      items.forEach(function (it) {
+        var y = place(it.el), h = it.el.offsetHeight, a, b;
+        if (it.kind === "pass") { a = y - vh; b = y + h; }
+        else if (it.kind === "window") { a = y - vh * 0.35; b = y + h - vh * 0.45; }
+        else if (it.kind === "grow") { a = y - vh; b = y - vh * 0.3; }
+        else if (it.kind === "light") { a = y - vh * 0.85; b = y - vh * 0.4; }
+        else { a = y - vh * 0.98; b = y - vh * 0.6; }
+        // Already on screen at the top of the page: nothing to wait for.
+        it.done = it.kind !== "pass" && it.kind !== "window" && a <= 0;
+        // Near the end of the page, finish by the time scrolling runs out.
+        if (it.kind !== "pass" && b > max - 8) { a -= b - (max - 8); b = max - 8; }
+        it.a = a; it.b = b; it.p = -1;
+      });
+    };
+    var draw = function (y) {
+      items.forEach(function (it) {
+        var p = it.done ? 1 : clamp((y - it.a) / (it.b - it.a));
+        if (it.kind === "enter" || it.kind === "grow") p = 1 - (1 - p) * (1 - p);
+        if (Math.abs(p - it.p) < 0.0005) return;
+        it.p = p;
+        if (it.kind === "window") { if (!own) win.scrollTop = p * (win.scrollHeight - win.clientHeight); }
+        else it.el.style.setProperty("--p", p.toFixed(4));
+      });
+    };
+    // Ease towards the scroll position so wheel steps don't show as jumps.
+    var step = function () {
+      var y = window.scrollY, d = y - top;
+      top = shown < 0 || Math.abs(d) < 0.5 || Math.abs(d) > vh * 2 ? y : top + d * 0.18;
+      shown = top; draw(top);
+      if (top !== y) window.requestAnimationFrame(step); else running = false;
+    };
+    var go = function () { if (!running) { running = true; window.requestAnimationFrame(step); } };
+    var again = function () { measure(); go(); };
+    measure(); top = window.scrollY; shown = top; draw(top);
+    window.addEventListener("scroll", go, { passive: true });
+    window.addEventListener("resize", again);
+    window.addEventListener("load", again);
+    if ("ResizeObserver" in window) new ResizeObserver(again).observe(doc.body);
+  };
+  if (doc.body.classList.contains("after-hours")) effects();
+
   /* ---------- Laptop scene ----------
      1. The lid opens: pre-rendered frames drawn to a canvas.
      2. The camera moves in, and real page images are fitted to the laptop screen.
      3. The True Barbers page scrolls on that screen, then Fischer & Lewis slides up. */
   var hero = doc.getElementById("hero");
-  // Visitors drive all of it by scrolling, so it runs with reduced motion set too, without the eased catch-up.
+  // Visitors drive all of it by scrolling, so it runs with reduced motion set too.
   var startScene = function () {
     var stage = hero.querySelector(".stick"), rig = hero.querySelector(".rig"), canvas = doc.getElementById("seq");
     var ctx = canvas.getContext("2d"), screen = hero.querySelector(".screen");
@@ -126,7 +217,7 @@
     var target = function () { return clamp((window.scrollY - hero.offsetTop) / (hero.offsetHeight - VH)); };
     var step = function () {
       var t = target();
-      shown = still || shown < 0 || Math.abs(t - shown) < 0.0004 ? t : shown + (t - shown) * 0.16;
+      shown = shown < 0 || Math.abs(t - shown) < 0.0004 ? t : shown + (t - shown) * 0.16;
       render(shown);
       if (shown !== t) window.requestAnimationFrame(step); else running = false;
     };
