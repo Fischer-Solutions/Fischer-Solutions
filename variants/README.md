@@ -4,7 +4,7 @@ Two complete redesigns of the site. Each folder has its own pages, stylesheet, s
 
 | Folder | Idea |
 | --- | --- |
-| `after-hours/` | A desk at night. The laptop opens by itself when the page loads, scrolls the True Barbers site on its screen, then brings up Fischer & Lewis Lawn Care. Visitors can pause or replay it. |
+| `after-hours/` | A desk at night. Scrolling opens the laptop, moves in, scrolls the True Barbers site on its screen, then brings up Fischer & Lewis Lawn Care. |
 | `daylight/` | A sunlit plaster and stone set with the FS mark as a solid object beside both client sites. |
 
 Pages in each: Home, Work, two case studies, Services, Pricing, Process, About, FAQ, Contact, thank-you, Privacy, Accessibility.
