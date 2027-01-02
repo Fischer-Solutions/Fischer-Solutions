@@ -12,7 +12,12 @@
   var setMenu = function (open) {
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
+    if (!doc.body.classList.contains("after-hours")) return;
+    // Here the open menu fills the screen, so the page behind it holds still and can't be tabbed into.
+    doc.documentElement.classList.toggle("menu-open", open);
+    doc.querySelectorAll("main, footer, .skip").forEach(function (el) { el.inert = open; });
   };
+  window.matchMedia("(min-width: 861px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
   toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   doc.addEventListener("keydown", function (e) {

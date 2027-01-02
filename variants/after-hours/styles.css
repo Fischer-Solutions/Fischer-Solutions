@@ -89,3 +89,20 @@ main{overflow-x:clip;--up:56px;--side:clamp(18px,50vw - 640px,44px)}[data-fx]{--
 @media(max-width:860px){main{--up:22px}}
 @media(min-width:861px){.svc>h2,.faq>h2,.sl section>div:first-child{position:sticky;top:110px}}
 @media print{[data-fx]{--p:1!important}}
+
+/* Menu. Timings are !important so they also play where reduced motion is set; each runs once, on a tap. */
+@media(min-width:861px){.top nav a:not(.btn){position:relative}.top nav a[aria-current]:not(.btn){text-decoration:none}.top nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:var(--mk);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)!important}.top nav a:not(.btn):is(:hover,:focus-visible,[aria-current])::after{transform:none;transform-origin:0 50%}}
+@media(max-width:860px) and (scripting:enabled){
+.menu-open{overflow:hidden}.menu-open .top{background:var(--bg);backdrop-filter:none}
+#nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;inset:64px 0 auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:12px 20px 32px;background:var(--bg);box-shadow:none;clip-path:inset(0 0 100%);visibility:hidden;transition:clip-path .38s cubic-bezier(.5,0,.2,1) .06s,visibility 0s .44s!important}
+#nav.open{clip-path:inset(0);visibility:visible;transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+#nav a{--d:calc(.09s + var(--n,0)*.05s);transform:translateY(40px);opacity:0;transition:transform .25s ease-in,opacity .2s ease-in!important}
+#nav.open a{transform:none;opacity:1;transition:transform .6s cubic-bezier(.2,.8,.2,1) var(--d),opacity .4s ease-out var(--d)!important}
+#nav a:not(.btn){position:relative;flex:none;padding:14px 0;border:0;font-size:clamp(1.75rem,8vw,2.25rem);line-height:1.2;font-weight:480;letter-spacing:-.025em}
+#nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ln2);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease-in!important}#nav.open a:not(.btn)::after{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1) var(--d)!important}
+#nav a[aria-current]:not(.btn){text-decoration:none}#nav a[aria-current]:not(.btn)::after{height:2px;background:var(--mk)}
+#nav .btn{flex:none;margin-top:28px;min-height:52px;font-size:1.0625rem}
+#nav a:nth-child(2){--n:1}#nav a:nth-child(3){--n:2}#nav a:nth-child(4){--n:3}#nav a:nth-child(5){--n:4}#nav a:nth-child(6){--n:5}#nav a:nth-child(7){--n:6}
+.menu .bars{transition:background-color 0s .2s!important}.menu .bars::before,.menu .bars::after{transform:none;transition:rotate .2s ease-in,translate .2s ease-out .2s!important}.menu .bars::before{translate:0 -7px}.menu .bars::after{translate:0 7px}
+.menu[aria-expanded=true] .bars{transition-delay:.18s!important}.menu[aria-expanded=true] .bars::before,.menu[aria-expanded=true] .bars::after{transform:none;translate:0 0;transition:translate .18s ease-in,rotate .32s cubic-bezier(.2,.8,.2,1) .18s!important}.menu[aria-expanded=true] .bars::before{rotate:45deg}.menu[aria-expanded=true] .bars::after{rotate:-45deg}}
+@media(max-width:860px) and (max-height:520px) and (scripting:enabled){#nav a:not(.btn){font-size:1.25rem;padding:10px 0}#nav .btn{margin-top:16px;min-height:48px}}
