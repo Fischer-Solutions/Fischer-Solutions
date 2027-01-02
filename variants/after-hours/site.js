@@ -173,10 +173,9 @@
   if (form) {
     // Two ways to deliver a message:
     // - no data-endpoint: open the visitor's own email app with the message filled in;
-    // - data-endpoint set: POST the message as JSON to that form service.
+    // - data-endpoint set: POST the message to that form service.
     // A new service also has to be added to connect-src in the page's Content-Security-Policy.
     var ENDPOINT = form.getAttribute("data-endpoint") || "";
-    var ACCESS_KEY = form.getAttribute("data-access-key") || "";
     var EMAIL = "contact@fischersolutions.nx.kg";
     var THANKS_URL = form.getAttribute("data-thanks") || "thank-you/";
     var submitBtn = form.querySelector('button[type="submit"]');
@@ -191,6 +190,7 @@
     var fields = {
       name: form.querySelector("#cf-name"),
       email: form.querySelector("#cf-email"),
+      phone: form.querySelector("#cf-phone"),
       business: form.querySelector("#cf-business"),
       projectType: form.querySelector("#cf-project"),
       budget: form.querySelector("#cf-budget"),
@@ -212,9 +212,25 @@
         if (!emailPattern.test(value.trim())) return "Please check the email address — it looks incomplete.";
         return "";
       },
+      phone: function (value) {
+        if (!value.trim()) return "Please add a phone number.";
+        var digits = value.replace(/\D/g, "");
+        // Ten digits for a US number, up to fifteen with a country code. Extensions are fine.
+        if (digits.length < 10 || digits.length > 20 || /[^\d\s().+\-extEXT#,]/.test(value)) return "Please check the phone number, including the area code.";
+        return "";
+      },
+      business: function (value) {
+        return value.trim() ? "" : "Please add your business name.";
+      },
       projectType: function (value) {
         if (!value) return "Pick the option that fits best. You can change it later.";
         return "";
+      },
+      budget: function (value) {
+        return value ? "" : "Pick a range, or “Not sure yet”.";
+      },
+      preferredContact: function (value) {
+        return value ? "" : "Tell me how you’d like to hear back.";
       },
       message: function (value) {
         var trimmed = value.trim();
@@ -304,6 +320,7 @@
       var lines = [];
       lines.push("Name: " + (fields.name ? fields.name.value.trim() : ""));
       if (fields.email) lines.push("Email: " + fields.email.value.trim());
+      if (fields.phone) lines.push("Phone: " + fields.phone.value.trim());
       if (fields.business && fields.business.value.trim()) lines.push("Business: " + fields.business.value.trim());
       if (fields.projectType) lines.push("Project: " + fields.projectType.value);
       if (fields.budget && fields.budget.value) lines.push("Budget: " + fields.budget.value);
@@ -395,9 +412,8 @@
 
     var validateAll = function () {
       var firstInvalid = null;
-      Object.keys(validators).forEach(function (name) {
-        var field = fields[name];
-        if (!field) return;
+      Array.prototype.forEach.call(form.elements, function (field) {
+        if (!validators[field.name]) return;
         var ok = touchField(field);
         if (!ok && !firstInvalid) firstInvalid = field;
       });
@@ -441,18 +457,18 @@
       var payload = {
         name: name,
         email: fields.email.value.trim(),
-        business: business || "Not provided",
+        phone: fields.phone.value.trim(),
+        business: business,
         projectType: labelOf(fields.projectType),
-        budget: labelOf(fields.budget) || "Not sure yet",
-        preferredContact: labelOf(fields.preferredContact) || "No preference",
+        budget: labelOf(fields.budget),
+        preferredContact: labelOf(fields.preferredContact),
         message: fields.message.value.trim(),
         _replyto: fields.email.value.trim(),
         _subject: "Project inquiry — " + name + (business ? " (" + business + ")" : ""),
-        _template: "table",
-        _captcha: "false",
-        _honey: ""
+        _gotcha: ""
       };
-      if (ACCESS_KEY) payload.access_key = ACCESS_KEY;
+      var body = new FormData();
+      Object.keys(payload).forEach(function (key) { body.append(key, payload[key]); });
 
       setSubmitting(true);
 
@@ -461,8 +477,8 @@
 
       fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
+        headers: { Accept: "application/json" },
+        body: body,
         signal: controller ? controller.signal : undefined
       })
         .then(function (response) {
@@ -476,9 +492,8 @@
             if (!response.ok) throw new Error("Request failed with status " + response.status);
             // A page of HTML with a 200 status is not a delivery confirmation.
             if (!data) throw new Error("Unexpected reply from the form service.");
-            if ((data.success === false || data.success === "false")) {
-              throw new Error(data.message || "The form service rejected the message.");
-            }
+            // FormSubmit answers { ok: true, id } or { ok: false, error: { code, message } }.
+            if (data.ok !== true) throw new Error((data.error && data.error.message) || "The form service rejected the message.");
             return data;
           });
         })
