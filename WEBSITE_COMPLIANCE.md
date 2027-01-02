@@ -1,5 +1,7 @@
 # Compliance status
 
+> This describes the previous design, replaced in January 2027. The new site has not been through the same audit.
+
 As of December 31, 2026, for the deployed site. This is a technical review. It does not certify legal compliance. Details and evidence are in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
 
 | Area | Status | Summary |

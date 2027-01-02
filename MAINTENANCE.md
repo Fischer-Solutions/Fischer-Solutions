@@ -18,7 +18,7 @@ There are no packages to update.
 
 1. Keep two-factor authentication on for GitHub, the DNS provider, and email.
 2. Review the action versions in `.github/workflows/deploy.yml` twice a year.
-3. If the inline script in the page `<head>` changes, update its hash in the `Content-Security-Policy` tag on every page. The browser console prints the new hash when it blocks the old one.
+3. Scripts belong in `site.js`. The `Content-Security-Policy` tag on every page blocks inline scripts and styles.
 4. If you add an outside service, allow only its origin in the policy, and describe it in the privacy notice.
 5. Never commit passwords or secret keys. This repository is public.
 

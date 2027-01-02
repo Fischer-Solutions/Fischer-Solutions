@@ -1,5 +1,7 @@
 # Website audit: fischersolutions.nx.kg
 
+> This describes the previous design, replaced in January 2027. The new site has not been through the same audit.
+
 Audit date: December 31, 2026. The changes were deployed the same day.
 
 Statuses: **PASS** verified · **FAIL** confirmed issue · **PARTIAL** some verification missing · **NOT APPLICABLE** · **NEEDS REVIEW** needs the owner or a lawyer.

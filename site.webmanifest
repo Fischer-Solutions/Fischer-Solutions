@@ -1,12 +1,12 @@
 {
   "name": "Fischer Solutions",
   "short_name": "Fischer Solutions",
-  "description": "Hand-coded websites for local businesses in Whitestown, Indiana.",
+  "description": "Websites for local business owners, designed and built by Michael Fischer in Whitestown, Indiana.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4efe5",
-  "theme_color": "#f4efe5",
+  "background_color": "#070e1b",
+  "theme_color": "#070e1b",
   "icons": [
     {
       "src": "/assets/img/brand/icon-192.png",
