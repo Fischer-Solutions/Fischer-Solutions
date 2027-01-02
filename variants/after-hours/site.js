@@ -13,7 +13,6 @@
   var setMenu = function (open) {
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Menu";
   };
   toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
@@ -45,30 +44,32 @@
   update();
 
   /* ---------- Laptop scene ----------
-     1. The lid opens: pre-rendered frames drawn to a canvas.
-     2. The camera moves in, and real page images are fitted to the laptop screen.
-     3. The True Barbers page scrolls on that screen, then Fischer & Lewis slides up. */
+     Plays by itself once the page has loaded:
+     1. A short silent video opens the lid.
+     2. Real page images are fitted to the laptop screen: the True Barbers page scrolls,
+        then Fischer & Lewis slides up.
+     It stops there. Visitors can pause or replay it, and it waits while off screen.
+     With reduced motion set, nothing moves: the sites fade from one to the next instead. */
   var hero = doc.getElementById("hero");
   var startScene = function () {
-    var stage = hero.querySelector(".stick"), rig = hero.querySelector(".rig"), canvas = doc.getElementById("seq");
-    var ctx = canvas.getContext("2d"), screen = hero.querySelector(".screen");
+    var rig = hero.querySelector(".rig"), film = hero.querySelector(".film"), screen = hero.querySelector(".screen");
+    var caps = hero.querySelectorAll(".cap"), toggle = hero.querySelector(".toggle"), full = hero.querySelector(".full");
     var layer = function (name, height) {
       var img = new Image(1440, height);
       img.alt = ""; img.className = name;
       return screen.appendChild(img);
     };
     var page = layer("page", 3756), bar = layer("bar", 166), second = layer("second", 900);
-    var copy = hero.querySelector(".copy"), shade = hero.querySelector(".shade"), cue = hero.querySelector(".cue"), caps = hero.querySelectorAll(".cap");
-    var COUNT = Number(canvas.getAttribute("data-count")), LAST = COUNT - 1, frames = [], drawn = -1;
-    // Where the laptop screen sits in the last frame, as fractions of its width and height.
+    // Where the laptop screen sits in the open picture, as fractions of its width and height.
     var TL = [0.24866, 0.18511], TR = [0.75134, 0.18511], BR = [0.76326, 0.74336], BL = [0.23674, 0.74336];
-    var SW = 1440, SH = 900, PAGE = 3756, W, H, VW, VH, narrow;
-    var span = function (p, a, b) { return clamp((p - a) / (b - a)); };
+    var SW = 1440, SH = 900, PAGE = 3756;
+    var span = function (t, a, b) { return clamp((t - a) / (b - a)); };
     var soft = function (t) { return t * t * (3 - 2 * t); };
-    var mix = function (a, b, t) { return a + (b - a) * t; };
+    var fade = function (el, v) { el.style.opacity = v.toFixed(3); el.style.visibility = v > 0 ? "visible" : "hidden"; };
 
     // Perspective transform that maps the SW x SH page onto the four screen corners.
     var fit = function () {
+      var W = rig.offsetWidth, H = rig.offsetHeight;
       var p = [TL, TR, BR, BL].map(function (c) { return [c[0] * W, c[1] * H]; });
       var dx1 = p[1][0] - p[2][0], dx2 = p[3][0] - p[2][0], sx = p[0][0] - p[1][0] + p[2][0] - p[3][0];
       var dy1 = p[1][1] - p[2][1], dy2 = p[3][1] - p[2][1], sy = p[0][1] - p[1][1] + p[2][1] - p[3][1];
@@ -77,95 +78,99 @@
       var d = p[1][1] - p[0][1] + g * p[1][1], e = p[3][1] - p[0][1] + h * p[3][1];
       screen.style.transform = "matrix3d(" + [a / SW, d / SW, 0, g / SW, b / SH, e / SH, 0, h / SH, 0, 0, 1, 0, p[0][0], p[0][1], 0, 1].join(",") + ")";
     };
-    var size = function () {
-      W = rig.offsetWidth; H = rig.offsetHeight; VW = stage.clientWidth; VH = stage.clientHeight; narrow = VW / VH < 1.1;
-      var r = Math.min(window.devicePixelRatio || 1, 2, 2240 / W);
-      canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
-      drawn = -1; fit();
+
+    // Both draw the laptop screen at t seconds after the lid is open.
+    var moving = function (t) {
+      var q = span(t, 1.1, 8.1), swap = soft(span(t, 8.8, 9.7)) * -SH;
+      fade(screen, span(t, 0, 0.35));
+      fade(page, 1); fade(second, 1);
+      page.style.transform = "translateY(" + (swap - (0.35 * q + 0.65 * soft(q)) * (PAGE - SH)) + "px)";
+      bar.style.transform = "translateY(" + swap + "px)";
+      second.style.transform = "translateY(" + (SH + swap) + "px)";
+      fade(caps[0], span(t, 0.3, 0.7) * (1 - span(t, 8.8, 9.1)));
+      fade(caps[1], span(t, 9.4, 9.8));
     };
-    // Draw the nearest frame that has loaded.
-    var draw = function (index) {
-      for (var d = 0; d < COUNT; d++) {
-        var f = frames[index - d], g = frames[index + d];
-        var best = f && f.ok ? index - d : g && g.ok ? index + d : -1;
-        if (best < 0) continue;
-        if (best !== drawn) { drawn = best; ctx.drawImage(frames[best], 0, 0, canvas.width, canvas.height); canvas.classList.add("ready"); }
-        return;
+    var fading = function (t) {
+      var next = span(t, 4.2, 4.6);
+      fade(screen, 1);
+      fade(page, next < 1 ? 1 - span(t, 3.8, 4.2) * (1 - next) : 1);
+      page.style.transform = "translateY(" + (t < 4.2 ? 0 : -SERVICES) + "px)";
+      bar.style.transform = second.style.transform = "none";
+      fade(second, span(t, 8.2, 8.8));
+      fade(caps[0], 1 - span(t, 8.2, 8.5));
+      fade(caps[1], span(t, 8.5, 8.8));
+    };
+    var SERVICES = 1240, END = 10;
+
+    var calm = still, video = null, last = null, phase = "wait", t = 0, then = 0, paused = false, away = false, looping = false;
+    var label = function () { toggle.textContent = phase === "done" ? "Replay" : paused ? "Play" : "Pause"; };
+    var tick = function (now) {
+      if (phase !== "screen" || paused || away) { looping = false; return; }
+      t = Math.min(END, t + Math.min(0.1, (now - then) / 1000)); then = now;
+      (calm ? fading : moving)(t);
+      if (t < END) { window.requestAnimationFrame(tick); return; }
+      looping = false; phase = "done"; label();
+    };
+    var run = function () {
+      if (phase === "lid" && video) {
+        if (paused || away) video.pause();
+        else { var p = video.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") opened(); }); }
+      } else if (phase === "screen" && !looping && !paused && !away) {
+        looping = true; then = performance.now(); window.requestAnimationFrame(tick);
       }
     };
-    var fade = function (el, v) { el.style.opacity = v.toFixed(3); el.style.visibility = v > 0 ? "visible" : "hidden"; };
-
-    var render = function (p) {
-      draw(Math.round(span(p, 0, 0.34) * LAST));
-      var gone = soft(span(p, 0.03, 0.11));
-      fade(copy, 1 - gone); fade(shade, 1 - gone); copy.style.transform = "translateY(" + -28 * gone + "px)";
-      fade(cue, 1 - span(p, 0.005, 0.04));
-
-      var near = soft(span(p, 0.3, 0.46));
-      var zoom = narrow ? 0.95 * VW / (0.5146 * W) : Math.min(0.62 * VH / (0.5583 * H), 0.86 * VW / (0.5146 * W));
-      // Keep the laptop below the headline on phones, then bring it to the middle.
-      var startX = narrow ? 0.07 * W : 0, startY = narrow ? 0.235 * VH : 0;
-      var middle = narrow ? 0.46 * VH : Math.max(0.45 * VH, 0.31 * VH + 110);
-      var endY = middle - VH / 2 + 0.0357 * H;
-      rig.style.transform = "translate(" + startX * (1 - span(p, 0, 0.26)) + "px," + mix(mix(startY, narrow ? 0 : startY, gone), endY, near) + "px) scale(" + mix(1, Math.max(zoom, 1), near) + ")";
-
-      fade(screen, span(p, 0.335, 0.375));
-      var y = span(p, 0.42, 0.8) * (PAGE - SH);
-      page.style.transform = "translateY(" + -y + "px)";
-      var swap = soft(span(p, 0.82, 0.9)) * -SH;
-      second.style.transform = "translateY(" + (SH + swap) + "px)";
-      bar.style.transform = "translateY(" + swap + "px)";
-      page.style.marginTop = swap + "px";
-
-      var one = span(p, 0.4, 0.45) * (1 - span(p, 0.81, 0.84)), two = span(p, 0.88, 0.92);
-      fade(caps[0], one); fade(caps[1], two);
+    // The lid is open: show the sharp still, then start the laptop screen once its pictures are in.
+    var opened = function () {
+      if (phase === "screen" || phase === "done") return;
+      phase = "loading"; last.classList.add("on");
+      assets.then(function () { if (phase === "loading") { phase = "screen"; t = 0; run(); } });
     };
-
-    // Ease towards the scroll position so wheel steps don't show as jumps.
-    var shown = -1, running = false;
-    var target = function () { return clamp((window.scrollY - hero.offsetTop) / (hero.offsetHeight - VH)); };
-    var step = function () {
-      var t = target();
-      shown = shown < 0 || Math.abs(t - shown) < 0.0004 ? t : shown + (t - shown) * 0.16;
-      render(shown);
-      if (shown !== t) window.requestAnimationFrame(step); else running = false;
+    var assets;
+    var begin = function () {
+      toggle.hidden = false; paused = false; t = 0;
+      if (calm) { phase = "loading"; label(); assets.then(function () { phase = "screen"; run(); }); return; }
+      fade(screen, 0); fade(caps[0], 0); fade(caps[1], 0);
+      if (!video) { phase = "lid"; label(); opened(); return; }
+      video.classList.add("on"); last.classList.remove("on");
+      video.currentTime = 0; phase = "lid"; label(); run();
     };
-    var go = function () { if (!running) { running = true; window.requestAnimationFrame(step); } };
-
-    size(); go();
-    // Nothing heavy loads until the page itself has finished. Then the first and last
-    // frames, then every 8th, 4th, 2nd and the rest, so scrolling works early.
-    // Phones get a smaller set, and data-saver or slow connections get a quarter of the frames.
+    var prepare = function () {
+      if (video || calm) { begin(); return; }
+      var net = navigator.connection || {};
+      // Data saver and slow connections skip the video and go straight to the open laptop.
+      if (net.saveData || /2g|3g/.test(net.effectiveType || "")) { begin(); return; }
+      var el = doc.createElement("video"), started = false;
+      el.muted = true; el.playsInline = true; el.setAttribute("muted", ""); el.setAttribute("playsinline", ""); el.preload = "auto";
+      var start = function (ok) { if (started) return; started = true; if (ok) { video = el; film.insertBefore(el, last); } begin(); };
+      el.addEventListener("canplaythrough", function () { start(true); });
+      el.addEventListener("error", function () { if (started) opened(); else start(false); });
+      el.addEventListener("ended", opened);
+      window.setTimeout(function () { start(el.readyState >= 3); }, 7000);
+      el.src = film.getAttribute(el.canPlayType('video/mp4; codecs="avc1.64001f"') ? "data-mp4" : "data-webm");
+      el.load();
+    };
     var load = function () {
-      var net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || "");
-      var base = canvas.getAttribute(W * Math.min(window.devicePixelRatio || 1, 2) <= 1300 || VW <= 760 ? "data-small" : "data-src");
+      last = new Image(1920, 1080); last.alt = ""; last.src = film.getAttribute("data-last"); film.appendChild(last);
       [page, bar, second].forEach(function (img) { img.src = screen.getAttribute("data-" + img.className); });
-      var order = [0, LAST];
-      (slow ? [4] : [8, 4, 2, 1]).forEach(function (gap) { for (var i = 0; i < COUNT; i += gap) if (order.indexOf(i) < 0) order.push(i); });
-      order.forEach(function (i) {
-        var img = new Image();
-        img.decoding = "async";
-        img.onload = function () { (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(function () { img.ok = true; go(); }); };
-        img.src = base + (i < 10 ? "0" : "") + i + ".webp";
-        frames[i] = img;
-      });
+      assets = Promise.all([last, page, bar, second].map(function (img) { return img.decode ? img.decode().catch(function () {}) : null; }));
+      prepare();
     };
-    if (doc.readyState === "complete") load(); else window.addEventListener("load", load);
-    window.addEventListener("scroll", go, { passive: true });
-    window.addEventListener("resize", function () { size(); go(); });
-  };
-  if (hero && !still) startScene();
-  else if (hero) {
-    // Reduced motion is set on this device: show the still scene, and let the visitor choose.
-    var play = hero.querySelector(".play");
-    play.hidden = false;
-    play.addEventListener("click", function () {
-      doc.documentElement.classList.add("play-on");
-      play.hidden = true;
-      window.scrollTo(0, 0);
-      startScene();
+
+    toggle.addEventListener("click", function () {
+      if (phase === "done") begin(); else { paused = !paused; label(); run(); }
     });
-  }
+    if (calm) {
+      full.hidden = false;
+      full.addEventListener("click", function () { calm = false; full.hidden = true; toggle.focus(); prepare(); });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { away = e[e.length - 1].intersectionRatio < 0.2; run(); }, { threshold: [0, 0.2, 0.4] }).observe(rig);
+    }
+    window.addEventListener("resize", fit);
+    fit();
+    if (doc.readyState === "complete") load(); else window.addEventListener("load", load);
+  };
+  if (hero && hero.querySelector(".rig")) startScene();
 
   /* ---------- Contact form ---------- */
   var form = doc.getElementById("contactForm");
